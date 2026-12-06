@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#4f46e5">
+<title>Sell your phone — SecondHand Market</title>
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href=""><span class="brand-mark">S</span><span class="brand-name">SecondHand<span>Market</span></span></a>
+    <form class="search-form" id="search-form" role="search">
+      <svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="top-search" type="search" placeholder="Search phones, brands, models" autocomplete="off" aria-label="Search">
+      <button class="search-go" type="submit" aria-label="Search"><svg class="ic ic-sm" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></button>
+    </form>
+    <div class="header-actions">
+      <a class="icon-btn" id="cart-link" href="cart.html" aria-label="Cart">
+        <svg class="ic" viewBox="0 0 24 24"><path d="M6 8h12l-1 12H7L6 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+        <span class="badge-count" id="cart-badge">0</span>
+      </a>
+      <a class="icon-btn hide-sm" href="chat.html" aria-label="Messages"><svg class="ic" viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.4 8.6 8.6 0 0 1-3.9-.9L3 21l1.9-5.4a8.4 8.4 0 1 1 16.1-4.1Z"/></svg></a>
+      <a class="avatar" id="profile-link" href="profile.html">U</a>
+      <span id="user-name" hidden>User</span>
+      <div id="guest-actions" class="guest-actions"><a class="btn btn-soft btn-sm" href="login.html">Sign in</a></div>
+      <div id="authed-actions" class="authed-actions" style="display:none">
+        <a class="btn btn-soft btn-sm hide-sm" href="seller.html">Sell</a>
+        <button class="btn btn-ghost btn-sm" id="logout-btn" type="button">Logout</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap page">
+  <div class="dash">
+    <aside class="dash-side">
+      <div class="card side-card">
+        <div class="row gap-12">
+          <div class="profile-av" style="width:46px;height:46px;font-size:18px;margin:0" id="side-av">S</div>
+          <div style="min-width:0">
+            <div class="bold" id="side-name">Seller</div>
+            <div class="tiny muted">Seller dashboard</div>
+          </div>
+        </div>
+        <div class="profile-links mt-12">
+          <a class="on" href="seller.html"><svg class="ic ic-sm" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg> Sell a phone</a>
+          <a href="profile.html"><svg class="ic ic-sm" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg> My profile</a>
+          <a href="chat.html"><svg class="ic ic-sm" viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.4 8.6 8.6 0 0 1-3.9-.9L3 21l1.9-5.4a8.4 8.4 0 1 1 16.1-4.1Z"/></svg> Messages</a>
+          <a href="products.html"><svg class="ic ic-sm" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg> Browse market</a>
+        </div>
+      </div>
+
+      <div class="card side-card mt-16" id="tips-card">
+        <div class="bold small">Sell faster</div>
+        <ul class="stack gap-8 mt-8 tiny muted" style="line-height:1.5">
+          <li>• Use natural light for photos.</li>
+          <li>• Be honest about scratches and battery health.</li>
+          <li>• A fair price sells a phone in days, not weeks.</li>
+        </ul>
+      </div>
+    </aside>
+
+    <div>
+      <div id="seller-gate" class="card card-pad hide">
+        <div class="row gap-12">
+          <div class="em-ic" style="width:52px;height:52px;border-radius:50%;background:var(--primary-soft);display:grid;place-items:center;color:var(--primary)">
+            <svg class="ic ic-lg" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+          </div>
+          <div>
+            <h1 class="dash-title">Start selling in seconds</h1>
+            <p class="dash-sub">Enable seller access on your account. It is free and takes one tap.</p>
+          </div>
+        </div>
+        <button class="btn btn-primary btn-lg mt-16" id="become-seller" type="button">Enable selling</button>
+      </div>
+
+      <div id="seller-body">
+        <div class="section-head">
+          <div>
+            <h1 class="dash-title">List a phone</h1>
+            <p class="dash-sub">Add clear photos and honest details. Admin reviews every listing before it goes live.</p>
+          </div>
+        </div>
+
+        <form class="card card-pad" id="sell-form" novalidate>
+          <div class="alert" id="sell-alert" role="alert"></div>
+
+          <div class="field">
+            <label for="title">Listing title</label>
+            <input class="field-input" id="title" name="title" maxlength="100" placeholder="e.g. iPhone 13 128GB — Like new" required>
+          </div>
+
+          <div class="field-grid two mt-16">
+            <div class="field">
+              <label for="brand">Brand</label>
+              <input class="field-input" id="brand" name="brand" placeholder="Apple" list="brand-list" required>
+              <datalist id="brand-list">
+                <option>Apple</option><option>Samsung</option><option>OnePlus</option><option>Xiaomi</option>
+                <option>Realme</option><option>Vivo</option><option>Oppo</option><option>Google</option><option>Nothing</option>
+              </datalist>
+            </div>
+            <div class="field">
+              <label for="ram_storage">RAM / Storage</label>
+              <input class="field-input" id="ram_storage" name="ram_storage" placeholder="8GB / 128GB">
+            </div>
+          </div>
+
+          <div class="field-grid two mt-16">
+            <div class="field">
+              <label for="condition">Condition</label>
+              <select class="field-input" id="condition" name="condition" required>
+                <option value="">Select condition</option>
+                <option value="Like New">Like new</option>
+                <option value="Good">Good</option>
+                <option value="Fair">Fair</option>
+                <option value="Poor">Poor</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="price">Asking price (₹)</label>
+              <input class="field-input" id="price" name="price" type="number" inputmode="numeric" min="1" placeholder="25000" required>
+            </div>
+          </div>
+
+          <div class="field mt-16">
+            <label for="description">Description</label>
+            <textarea class="field-input" id="description" name="description" maxlength="1000"
+              placeholder="Battery health, accessories included, any scratches, reason for selling…"></textarea>
+          </div>
+
+          <div class="field mt-16">
+            <label for="photos">Photos <span class="muted">(front & back, max 2 photos, 200 KB each)</span></label>
+            <input class="field-input" id="photos" name="photos" type="file" accept="image/jpeg,image/png,image/webp" multiple>
+            <div class="thumbs" id="photo-preview"></div>
+            <div class="field-hint">Add 1–2 clear photos: front side and back side of the phone. No more than 2 photos.</div>
+          </div>
+
+          <button class="btn btn-primary btn-lg btn-block mt-24" id="sell-submit" type="submit">
+            <svg class="ic" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+            Submit for approval
+          </button>
+        </form>
+
+        <section class="mt-32">
+          <div class="section-head">
+            <div>
+              <h2 style="font-size:18px;font-weight:850">Your listings</h2>
+              <p>Pending listings appear in the market once approved.</p>
+            </div>
+          </div>
+          <div id="seller-products" class="stack gap-8"></div>
+        </section>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div><div class="brand"><span class="brand-mark">S</span><span class="brand-name">SecondHand<span>Market</span></span></div><div class="footer-copy mt-8">© 2026 SecondHand Market</div></div>
+    <div class="footer-links"><a href="">Home</a><a href="products.html">Browse</a><a href="chat.html">Messages</a><a href="cart.html">Cart</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></div>
+  </div>
+</footer>
+
+<nav class="bottom-nav" aria-label="Main navigation">
+  <a href="" data-nav="home"><svg class="ic" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2h-4v-7H9v7H5a2 2 0 0 1-2-2Z"/></svg><span>Home</span></a>
+  <a href="products.html" data-nav="browse"><svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Browse</span></a>
+  <a href="seller.html" data-nav="sell" class="nav-fab"><span class="fab-circle"><svg class="ic" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span><span>Sell</span></a>
+  <a href="chat.html" data-nav="chat"><svg class="ic" viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.4 8.6 8.6 0 0 1-3.9-.9L3 21l1.9-5.4a8.4 8.4 0 1 1 16.1-4.1Z"/></svg><span>Chat</span></a>
+  <a href="profile.html" data-nav="profile"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>Profile</span></a>
+</nav>
+
+<script src="js/app.js"></script>
+<script>
+const STATUS_CHIP = { approved: 'chip-success', pending: 'chip-warning', rejected: 'chip-danger', suspended: 'chip-danger' };
+let selectedFiles = [];
+
+function renderStatus(s) {
+  return `<span class="chip ${STATUS_CHIP[s] || ''}">${escapeHtml(s || 'pending')}</span>`;
+}
+
+function renderListings(list) {
+  const box = document.getElementById('seller-products');
+  if (!list.length) {
+    box.innerHTML = `
+      <div class="empty">
+        <div class="em-ic"><svg class="ic ic-lg" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg></div>
+        <h3>No listings yet</h3>
+        <p>Your submitted phones will appear here.</p>
+      </div>`;
+    return;
+  }
+  box.innerHTML = list.map((p) => `
+    <div class="list-item">
+      <div class="thumb">${p.images && p.images[0] ? `<img src="${escAttr(p.images[0])}" alt="${escAttr(p.title)}">` : '<div class="ph">📱</div>'}</div>
+      <div style="flex:1;min-width:0">
+        <div class="bold" style="font-size:13.5px">${escapeHtml(p.title)}</div>
+        <div class="tiny muted">${escapeHtml(p.brand || 'Phone')}${p.condition ? ' • ' + escapeHtml(p.condition) : ''} • ${formatMoney(p.price)}</div>
+        <div class="mt-8">${renderStatus(p.status)}</div>
+      </div>
+      <div class="row gap-8">
+        ${p.status === 'approved' ? `<a class="btn btn-ghost btn-xs" href="product.html?id=${escAttr(p.id)}">View</a>` : ''}
+        <button class="btn btn-danger btn-xs" type="button" data-del="${escAttr(p.id)}">
+          <svg class="ic ic-sm" viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M9 7V5h6v2"/><path d="M6 7l1 13h10l1-13"/></svg>
+        </button>
+      </div>
+    </div>`).join('');
+}
+
+async function loadMyProducts() {
+  try {
+    const d = await api('/products/seller/mine');
+    renderListings(d.products || []);
+  } catch (e) {
+    document.getElementById('seller-products').innerHTML = `<div class="empty"><h3>Could not load listings</h3><p>${escapeHtml(e.message)}</p></div>`;
+  }
+}
+
+function previewFiles() {
+  const box = document.getElementById('photo-preview');
+  box.innerHTML = selectedFiles.map((f) => {
+    const src = URL.createObjectURL(f);
+    return `<button type="button" disabled style="pointer-events:none"><img src="${src}" alt=""></button>`;
+  }).join('');
+}
+
+document.getElementById('photos').addEventListener('change', (e) => {
+  selectedFiles = Array.from(e.target.files || []).slice(0, 2);
+  previewFiles();
+});
+
+document.getElementById('seller-products').addEventListener('click', async (e) => {
+  const btn = e.target.closest('[data-del]');
+  if (!btn) return;
+  if (!confirm('Delete this listing?')) return;
+  try {
+    await api('/products/' + btn.dataset.del, { method: 'DELETE' });
+    showToast('Listing removed.');
+    loadMyProducts();
+  } catch (err) { showToast(err.message, true); }
+});
+
+document.getElementById('sell-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const form = e.target;
+  const alertEl = document.getElementById('sell-alert');
+  const btn = document.getElementById('sell-submit');
+  hideAlert(alertEl);
+
+  if (!form.title.value.trim() || !form.condition.value || !form.price.value) {
+    showAlert(alertEl, 'Please add a title, condition and price.');
+    return;
+  }
+
+  setLoading(btn, true, 'Uploading…');
+  try {
+    const images = [];
+    for (const file of selectedFiles) {
+      if (file.size > 200 * 1024) throw new Error(file.name + ' is larger than 200 KB. Please pick a smaller photo.');
+      const fd = new FormData();
+      fd.append('photo', file);
+      const up = await api('/upload', { method: 'POST', body: fd });
+      if (up.url) images.push(up.url);
+    }
+
+    await api('/products', {
+      method: 'POST',
+      body: JSON.stringify({
+        title: form.title.value.trim(),
+        brand: form.brand.value.trim(),
+        model: '',
+        ram_storage: form.ram_storage.value.trim(),
+        condition: form.condition.value,
+        price: form.price.value,
+        description: form.description.value.trim(),
+        images
+      })
+    });
+
+    form.reset();
+    selectedFiles = [];
+    document.getElementById('photo-preview').innerHTML = '';
+    showAlert(alertEl, 'Listing submitted. Admin will review it shortly.', 'success');
+    showToast('Phone listed for approval');
+    loadMyProducts();
+  } catch (err) {
+    showAlert(alertEl, err.message);
+  } finally {
+    setLoading(btn, false);
+  }
+});
+
+document.getElementById('become-seller').addEventListener('click', async (e) => {
+  const btn = e.currentTarget;
+  setLoading(btn, true, 'Enabling…');
+  try {
+    const d = await api('/auth/become-seller', { method: 'POST' });
+    showToast(d.message || 'Seller access enabled');
+    location.reload();
+  } catch (err) {
+    showToast(err.message, true);
+    setLoading(btn, false);
+  }
+});
+
+(async () => {
+  await window.authReady;
+  if (!currentUser()) { location.href = '/login.html?next=/seller.html'; return; }
+
+  const u = currentUser();
+  document.getElementById('side-name').textContent = u.name || 'Seller';
+  document.getElementById('side-av').textContent = (u.name || 'S').charAt(0).toUpperCase();
+
+  if (u.role === 'seller' || u.role === 'admin') {
+    loadMyProducts();
+  } else {
+    document.getElementById('seller-gate').classList.remove('hide');
+    document.getElementById('seller-body').classList.add('hide');
+  }
+})();
+</script>
+</body>
+</html>

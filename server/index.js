@@ -52,7 +52,7 @@ app.get('/api/csrf-token', (req, res) => {
   res.cookie('csrf_token', token, {
     httpOnly: false, // JS needs to read it
     secure: process.env.NODE_ENV === 'production',
-    sameSite: 'strict',
+    sameSite: process.env.NODE_ENV === 'production' ? 'none' : 'strict',
     maxAge: 7 * 24 * 60 * 60 * 1000,
     path: '/'
   });
@@ -88,8 +88,9 @@ app.use(helmet({
 
 // CORS — only allow the actual frontend domain (update CLIENT_URL in .env)
 const CLIENT_URL = process.env.CLIENT_URL || 'http://localhost:5000';
+const ALLOWED_ORIGINS = [CLIENT_URL, 'https://clipperai-offical.github.io'].filter(Boolean);
 app.use(cors({
-  origin: CLIENT_URL,
+  origin: ALLOWED_ORIGINS,
   credentials: true
 }));
 
@@ -288,7 +289,7 @@ app.use((err, req, res, next) => {
 // ========== Socket.io — real-time chat inside safety rooms only ==========
 const io = new Server(server, {
   cors: {
-    origin: CLIENT_URL,
+    origin: ALLOWED_ORIGINS,
     credentials: true
   }
 });

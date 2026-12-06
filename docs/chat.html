@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#4f46e5">
+<title>Messages — SecondHand Market</title>
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href=""><span class="brand-mark">S</span><span class="brand-name">SecondHand<span>Market</span></span></a>
+    <form class="search-form" id="search-form" role="search">
+      <svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="top-search" type="search" placeholder="Search phones, brands, models" autocomplete="off" aria-label="Search">
+      <button class="search-go" type="submit" aria-label="Search"><svg class="ic ic-sm" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></button>
+    </form>
+    <div class="header-actions">
+      <a class="icon-btn" id="cart-link" href="cart.html" aria-label="Cart">
+        <svg class="ic" viewBox="0 0 24 24"><path d="M6 8h12l-1 12H7L6 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+        <span class="badge-count" id="cart-badge">0</span>
+      </a>
+      <a class="icon-btn active hide-sm" href="chat.html" aria-label="Messages"><svg class="ic" viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.4 8.6 8.6 0 0 1-3.9-.9L3 21l1.9-5.4a8.4 8.4 0 1 1 16.1-4.1Z"/></svg></a>
+      <a class="avatar" id="profile-link" href="profile.html">U</a>
+      <span id="user-name" hidden>User</span>
+      <div id="guest-actions" class="guest-actions"><a class="btn btn-soft btn-sm" href="login.html">Sign in</a></div>
+      <div id="authed-actions" class="authed-actions" style="display:none">
+        <a class="btn btn-soft btn-sm hide-sm" href="seller.html">Sell</a>
+        <button class="btn btn-ghost btn-sm" id="logout-btn" type="button">Logout</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap page">
+  <div class="chat-shell" id="chat-shell">
+    <aside class="chat-side">
+      <div class="chat-side-head">
+        <h2>Messages</h2>
+        <p>Private safety rooms</p>
+      </div>
+      <div class="chat-list" id="chat-list">
+        <div style="padding:20px"><div class="skel" style="height:56px"></div><div class="skel mt-8" style="height:56px"></div></div>
+      </div>
+    </aside>
+
+    <section class="chat-main" id="chat-main">
+      <div class="chat-bar">
+        <button class="chat-back" id="chat-back" type="button" aria-label="Back to conversations">
+          <svg class="ic" viewBox="0 0 24 24"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+        </button>
+        <div class="av" id="chat-av">?</div>
+        <div style="min-width:0">
+          <b id="chat-name">Select a conversation</b>
+          <small id="chat-status">Safety room</small>
+        </div>
+      </div>
+
+      <div class="chat-body" id="chat-messages">
+        <div class="chat-empty">
+          <div class="em-ic"><svg class="ic ic-lg" viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.4 8.6 8.6 0 0 1-3.9-.9L3 21l1.9-5.4a8.4 8.4 0 1 1 16.1-4.1Z"/></svg></div>
+          <b>Your messages</b>
+          <p>Open a conversation on the left, or tap “Chat with seller” on any phone to start one.</p>
+        </div>
+      </div>
+
+      <form class="chat-compose" id="chat-form">
+        <input id="chat-input" type="text" placeholder="Write a message…" maxlength="1000" autocomplete="off" disabled>
+        <button class="chat-send" id="chat-send" type="submit" aria-label="Send" disabled>
+          <svg class="ic" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+        </button>
+      </form>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div><div class="brand"><span class="brand-mark">S</span><span class="brand-name">SecondHand<span>Market</span></span></div><div class="footer-copy mt-8">© 2026 SecondHand Market</div></div>
+    <div class="footer-links"><a href="">Home</a><a href="products.html">Browse</a><a href="cart.html">Cart</a><a href="profile.html">Profile</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></div>
+  </div>
+</footer>
+
+<nav class="bottom-nav" aria-label="Main navigation">
+  <a href="" data-nav="home"><svg class="ic" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2h-4v-7H9v7H5a2 2 0 0 1-2-2Z"/></svg><span>Home</span></a>
+  <a href="products.html" data-nav="browse"><svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Browse</span></a>
+  <a href="seller.html" data-nav="sell" class="nav-fab"><span class="fab-circle"><svg class="ic" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span><span>Sell</span></a>
+  <a href="chat.html" data-nav="chat"><svg class="ic" viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.4 8.6 8.6 0 0 1-3.9-.9L3 21l1.9-5.4a8.4 8.4 0 1 1 16.1-4.1Z"/></svg><span>Chat</span></a>
+  <a href="profile.html" data-nav="profile"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>Profile</span></a>
+</nav>
+
+<script src="js/app.js"></script>
+<script src="https://referenced-awesome-figured-nation.trycloudflare.com/socket.io/socket.io.js"></script>
+<script>
+let socket = null;
+let currentRoom = null;
+let currentReceiver = null;
+let rooms = [];
+const seenMsgIds = new Set();
+const shell = document.getElementById('chat-shell');
+const chatList = document.getElementById('chat-list');
+const messagesEl = document.getElementById('chat-messages');
+const chatInput = document.getElementById('chat-input');
+const chatSend = document.getElementById('chat-send');
+const chatName = document.getElementById('chat-name');
+const chatAv = document.getElementById('chat-av');
+
+function timeLabel(iso) {
+  try { return new Date(iso).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }); }
+  catch (e) { return ''; }
+}
+
+function initials(name) { return escapeHtml((name || 'U').trim().charAt(0).toUpperCase()); }
+
+function renderRooms() {
+  if (!rooms.length) {
+    chatList.innerHTML = `
+      <div class="chat-empty">
+        <div class="em-ic"><svg class="ic ic-lg" viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.4 8.6 8.6 0 0 1-3.9-.9L3 21l1.9-5.4a8.4 8.4 0 1 1 16.1-4.1Z"/></svg></div>
+        <b>No conversations yet</b>
+        <p>Open any phone and tap “Chat with seller” to start.</p>
+        <a class="btn btn-primary btn-sm mt-12" href="products.html">Browse phones</a>
+      </div>`;
+    return;
+  }
+  chatList.innerHTML = rooms.map((r) => `
+    <button class="chat-row ${r.roomId === currentRoom ? 'on' : ''}" type="button"
+            data-room="${escAttr(r.roomId)}" data-user="${escAttr(r.otherUserId || '')}" data-name="${escAttr(r.otherUserName || 'Seller')}">
+      <div class="av">${initials(r.otherUserName)}</div>
+      <div class="who">
+        <b>${escapeHtml(r.otherUserName || 'Seller')}</b>
+        <small>${r.lastMessage ? escapeHtml(r.lastMessage) : 'Safety room · private chat'}</small>
+      </div>
+      <time>${r.lastAt ? timeLabel(r.lastAt) : ''}</time>
+    </button>`).join('');
+}
+
+async function loadRooms() {
+  try {
+    const d = await api('/chat/rooms');
+    rooms = d.rooms || [];
+    renderRooms();
+  } catch (e) {
+    chatList.innerHTML = `<div style="padding:16px" class="tiny muted">Could not load conversations: ${escapeHtml(e.message)}</div>`;
+  }
+}
+
+function openRoom(roomId, receiverId, receiverName, push) {
+  currentRoom = roomId;
+  currentReceiver = receiverId;
+  chatName.textContent = receiverName || 'Seller';
+  chatAv.textContent = (receiverName || 'S').trim().charAt(0).toUpperCase();
+  document.getElementById('chat-status').textContent = 'Safety room · private';
+  shell.classList.add('open');
+  chatInput.disabled = false;
+  chatSend.disabled = false;
+
+  if (!rooms.find((r) => r.roomId === roomId)) {
+    rooms.unshift({ roomId, otherUserId: receiverId, otherUserName: receiverName, lastAt: new Date().toISOString() });
+  }
+  renderRooms();
+
+  seenMsgIds.clear();
+  messagesEl.innerHTML = '<div class="chat-empty"><div class="spinner" style="border-color:#d7dbea;border-top-color:#4f46e5;margin:0 auto 10px"></div><p>Loading messages…</p></div>';
+
+  if (socket && socket.connected) {
+    if (socket.currentRoom && socket.currentRoom !== roomId) socket.emit('leaveRoom', { roomId: socket.currentRoom });
+    socket.emit('joinRoom', { roomId });
+    socket.currentRoom = roomId;
+  }
+
+  api('/chat/room/' + roomId + '/messages').then((d) => {
+    messagesEl.innerHTML = '';
+    (d.messages || []).forEach((m) => appendMessage(m, false));
+    if (!(d.messages || []).length) {
+      messagesEl.innerHTML = '<div class="chat-empty"><div class="em-ic"><svg class="ic ic-lg" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg></div><b>Safety room started</b><p>Say hello and ask about the phone. Never share OTPs or pay in advance.</p></div>';
+    }
+    scrollBottom();
+  }).catch((e) => {
+    messagesEl.innerHTML = `<div class="chat-empty"><b>Could not load messages</b><p>${escapeHtml(e.message)}</p></div>`;
+  });
+
+  if (push !== false) history.replaceState(null, '', '/chat.html?room=' + encodeURIComponent(roomId));
+  chatInput.focus();
+}
+
+function appendMessage(m, isNew) {
+  if (m && m.id) {
+    const key = String(m.id);
+    if (seenMsgIds.has(key)) return;
+    seenMsgIds.add(key);
+  }
+  const me = m.sender_id === currentUser().id;
+  const wrap = document.createElement('div');
+  wrap.className = 'msg ' + (me ? 'me' : 'them');
+  if (m && m.id) wrap.dataset.mid = String(m.id);
+  wrap.innerHTML = `${escapeHtml(m.message)}<time>${timeLabel(m.created_at)}</time>`;
+  messagesEl.appendChild(wrap);
+  if (isNew) scrollBottom();
+}
+
+function scrollBottom() { messagesEl.scrollTop = messagesEl.scrollHeight; }
+
+function initSocket() {
+  socket = io('https://referenced-awesome-figured-nation.trycloudflare.com');
+  socket.on('connect', () => {
+    if (currentRoom) {
+      socket.emit('joinRoom', { roomId: currentRoom });
+      socket.currentRoom = currentRoom;
+    }
+  });
+  socket.on('newMessage', (msg) => {
+    if (msg.room_id === currentRoom) {
+      appendMessage(msg, true);
+      const r = rooms.find((x) => x.roomId === msg.room_id);
+      if (r) { r.lastAt = msg.created_at; r.lastMessage = msg.message; }
+      loadRooms();
+    } else {
+      showToast('New message from ' + (msg.sender_name || 'someone'));
+      loadRooms();
+    }
+  });
+  socket.on('error', (d) => showToast(d.message || 'Chat error', true));
+}
+
+chatList.addEventListener('click', (e) => {
+  const row = e.target.closest('[data-room]');
+  if (!row) return;
+  openRoom(row.dataset.room, row.dataset.user, row.dataset.name);
+});
+
+document.getElementById('chat-back').addEventListener('click', () => {
+  shell.classList.remove('open');
+  history.replaceState(null, '', '/chat.html');
+});
+
+document.getElementById('chat-form').addEventListener('submit', (e) => {
+  e.preventDefault();
+  sendMessage();
+});
+
+function markSent(text) {
+  const r = rooms.find((x) => x.roomId === currentRoom);
+  if (r) { r.lastAt = new Date().toISOString(); r.lastMessage = text; renderRooms(); }
+  chatSend.disabled = true;
+  setTimeout(() => { if (currentRoom) chatSend.disabled = false; }, 250);
+}
+
+async function sendMessage() {
+  const text = chatInput.value.trim();
+  if (!text || !currentRoom || !currentReceiver) return;
+  const roomAtSend = currentRoom;
+  const receiverAtSend = currentReceiver;
+  chatInput.value = '';
+
+  try {
+    if (socket && socket.connected) {
+      const saved = await new Promise((resolve, reject) => {
+        let settled = false;
+        const timer = setTimeout(() => {
+          if (settled) return;
+          settled = true;
+          reject(new Error('Message timed out. Check your connection.'));
+        }, 12000);
+        socket.emit('sendMessage', { roomId: roomAtSend, receiverId: receiverAtSend, message: text }, (res) => {
+          if (settled) return;
+          settled = true;
+          clearTimeout(timer);
+          if (res && res.ok) resolve(res.message);
+          else reject(new Error((res && res.error) || 'Message could not be sent.'));
+        });
+      });
+      appendMessage(saved, true);
+      markSent(text);
+    } else {
+      const d = await api('/chat/room/' + roomAtSend + '/messages', {
+        method: 'POST',
+        body: JSON.stringify({ receiverId: receiverAtSend, message: text })
+      });
+      appendMessage(Object.assign({ sender_id: currentUser().id, created_at: new Date().toISOString(), message: text }, d.message || {}), true);
+      markSent(text);
+    }
+  } catch (e) {
+    chatInput.value = text;
+    showToast(e.message, true);
+  }
+}
+
+chatInput.addEventListener('keyup', () => {
+  if (socket && currentRoom) socket.emit('typing', { roomId: currentRoom });
+});
+
+(async () => {
+  await window.authReady;
+  if (!currentUser()) { location.href = '/login.html?next=/chat.html'; return; }
+
+  await loadRooms();
+  initSocket();
+
+  const params = new URLSearchParams(location.search);
+  const preselect = params.get('room');
+  const saved = localStorage.getItem('shm_room');
+  if (saved) {
+    try {
+      const r = JSON.parse(saved);
+      localStorage.removeItem('shm_room');
+      setTimeout(() => openRoom(r.roomId, r.seller.id, r.seller.name), 150);
+    } catch (e) {}
+  } else if (preselect) {
+    const existing = rooms.find((r) => r.roomId === preselect);
+    if (existing) openRoom(existing.roomId, existing.otherUserId, existing.otherUserName);
+  } else if (window.innerWidth >= 860) {
+    shell.classList.add('open');
+  }
+})();
+</script>
+</body>
+</html>

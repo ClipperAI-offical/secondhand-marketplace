@@ -3,7 +3,7 @@
    Shared auth, API, product rendering, cart, chat entry, UI helpers.
    ========================================================================== */
 
-const API = '/api';
+const API = (window.API_BASE_URL || '') + '/api';
 const cartKey = 'shm_cart';
 
 let cart = [];
@@ -17,7 +17,7 @@ const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
 /* ------------------------------------------------------------------ CSRF */
 async function getCsrfToken() {
   try {
-    const res = await fetch('/api/csrf-token', { credentials: 'same-origin' });
+    const res = await fetch(API + '/csrf-token', { credentials: 'include' });
     const d = await res.json();
     csrfToken = d.csrfToken || null;
   } catch (e) { csrfToken = null; }
@@ -33,7 +33,7 @@ async function api(path, opts = {}) {
   }
   let res;
   try {
-    res = await fetch(API + path, { ...opts, method, headers, credentials: 'same-origin', cache: 'no-store' });
+    res = await fetch(API + path, { ...opts, method, headers, credentials: 'include', cache: 'no-store' });
   } catch (e) {
     throw new Error('Network error. Check your connection and try again.');
   }

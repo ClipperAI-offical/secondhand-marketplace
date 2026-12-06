@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#4f46e5">
+<title>Sign in — SecondHand Market</title>
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner" style="grid-template-columns:1fr auto">
+    <a class="brand" href="">
+      <span class="brand-mark">S</span>
+      <span class="brand-name">SecondHand<span>Market</span></span>
+    </a>
+    <a class="btn btn-ghost btn-sm" href="products.html">Browse phones</a>
+  </div>
+</header>
+
+<main class="auth-shell">
+  <aside class="auth-art">
+    <div>
+      <a class="brand" href="" style="color:#fff">
+        <span class="brand-mark" style="background:#fff;color:#101014;box-shadow:none">S</span>
+        <span class="brand-name" style="color:#fff">SecondHand<span style="color:#fecdd3">Market</span></span>
+      </a>
+      <h2 class="mt-32">Buy smart.<br>Sell easy.</h2>
+      <p>Thousands of verified second-hand phones, straight from real sellers across India.</p>
+      <div class="art-points">
+        <div class="art-point">
+          <svg class="ic" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg>
+          <span>Every listing is reviewed by our team before it goes live.</span>
+        </div>
+        <div class="art-point">
+          <svg class="ic" viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.4 8.6 8.6 0 0 1-3.9-.9L3 21l1.9-5.4a8.4 8.4 0 1 1 16.1-4.1Z"/></svg>
+          <span>Chat privately with the seller in a protected safety room.</span>
+        </div>
+        <div class="art-point">
+          <svg class="ic" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>
+          <span>No listing fees. No middleman. Keep the full price.</span>
+        </div>
+      </div>
+    </div>
+    <div class="art-foot">© 2026 SecondHand Market</div>
+  </aside>
+
+  <div class="auth-main">
+    <div class="auth-card">
+      <h1>Welcome back</h1>
+      <p class="sub">Sign in to manage your listings, cart and messages.</p>
+
+      <form id="login-form" novalidate>
+        <div class="alert" id="login-alert" role="alert"></div>
+
+        <div class="field">
+          <label for="email">Email address</label>
+          <input class="field-input" id="email" name="email" type="email" inputmode="email"
+                 autocomplete="email" placeholder="you@example.com" required>
+        </div>
+
+        <div class="field mt-16">
+          <label for="password">Password</label>
+          <input class="field-input" id="password" name="password" type="password"
+                 autocomplete="current-password" placeholder="Your password" required>
+        </div>
+
+        <div class="form-foot mt-12">
+          <label class="check">
+            <input type="checkbox" name="remember" value="1" checked>
+            Keep me signed in
+          </label>
+          <span class="tiny dim">Secure HttpOnly session</span>
+        </div>
+
+        <button class="btn btn-primary btn-lg btn-block" type="submit">Sign in</button>
+      </form>
+
+      <div class="divider">New to SecondHand Market?</div>
+      <a class="btn btn-ghost btn-block" href="register.html">Create a free account</a>
+
+      <p class="auth-foot">
+        By continuing you agree to our <a class="link" href="terms.html">Terms</a> and
+        <a class="link" href="privacy.html">Privacy Policy</a>. This service is for users aged 18+.
+      </p>
+    </div>
+  </div>
+</main>
+
+<script src="js/app.js"></script>
+</body>
+</html>
