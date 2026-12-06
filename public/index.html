@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#4f46e5">
+<title>SecondHand Market — Buy & sell used phones</title>
+<link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/">
+      <span class="brand-mark">S</span>
+      <span class="brand-name">SecondHand<span>Market</span></span>
+    </a>
+
+    <form class="search-form" id="search-form" role="search">
+      <svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="top-search" type="search" placeholder="Search phones, brands, models" autocomplete="off" aria-label="Search">
+      <button class="search-go" type="submit" aria-label="Search">
+        <svg class="ic ic-sm" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+      </button>
+    </form>
+
+    <div class="header-actions">
+      <a class="icon-btn" id="cart-link" href="/cart.html" aria-label="Cart">
+        <svg class="ic" viewBox="0 0 24 24"><path d="M6 8h12l-1 12H7L6 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+        <span class="badge-count" id="cart-badge">0</span>
+      </a>
+      <a class="icon-btn hide-sm" href="/chat.html" aria-label="Messages">
+        <svg class="ic" viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.4 8.6 8.6 0 0 1-3.9-.9L3 21l1.9-5.4a8.4 8.4 0 1 1 16.1-4.1Z"/></svg>
+      </a>
+      <a class="avatar" id="profile-link" href="/profile.html">U</a>
+      <span id="user-name" hidden>User</span>
+      <div id="guest-actions" class="guest-actions">
+        <a class="btn btn-soft btn-sm" href="/login.html">Sign in</a>
+      </div>
+      <div id="authed-actions" class="authed-actions" style="display:none">
+        <a class="btn btn-soft btn-sm hide-sm" href="/seller.html">Sell</a>
+        <button class="btn btn-ghost btn-sm" id="logout-btn" type="button">Logout</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap page">
+  <section class="hero">
+    <span class="hero-glow a"></span>
+    <span class="hero-glow b"></span>
+    <div class="hero-copy">
+      <h1>Buy smarter.<br><em>Sell faster.</em></h1>
+      <p>Verified second-hand phones from real sellers. Compare prices, message the seller directly, and close the deal with confidence.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary btn-lg" href="/products.html">
+          <svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          Browse phones
+        </a>
+        <a class="btn btn-ghost btn-lg" href="/seller.html">
+          <svg class="ic" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+          Sell your phone
+        </a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat"><b>Human reviewed</b><span>every listing checked</span></div>
+        <div class="hero-stat"><b>Direct chat</b><span>talk to the seller</span></div>
+        <div class="hero-stat"><b>₹0</b><span>listing fees</span></div>
+      </div>
+    </div>
+    <div class="hero-media" aria-hidden="true">
+      <div class="hero-shot">
+        <img src="/images/iphone-13.jpg" alt="">
+        <span class="hero-tag">Admin reviewed</span>
+      </div>
+      <div class="hero-mini">
+        <span class="hero-mini-dot"></span>
+        <div><b>iPhone 13</b><span>₹42,500 · Like new</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="cat-scroll mt-24">
+    <a class="cat-pill" href="/products.html?brand=Apple"><span class="dot"></span>Apple</a>
+    <a class="cat-pill" href="/products.html?brand=Samsung"><span class="dot"></span>Samsung</a>
+    <a class="cat-pill" href="/products.html?brand=OnePlus"><span class="dot"></span>OnePlus</a>
+    <a class="cat-pill" href="/products.html?brand=Xiaomi"><span class="dot"></span>Xiaomi</a>
+    <a class="cat-pill" href="/products.html?brand=Realme"><span class="dot"></span>Realme</a>
+    <a class="cat-pill" href="/products.html?brand=Vivo"><span class="dot"></span>Vivo</a>
+    <a class="cat-pill" href="/products.html"><span class="dot"></span>All brands</a>
+  </div>
+
+  <section class="mt-32">
+    <div class="section-head">
+      <div>
+        <h2>Fresh listings</h2>
+        <p>Recently approved phones from verified sellers</p>
+      </div>
+      <a class="link small" href="/products.html">View all →</a>
+    </div>
+    <div class="grid-products" id="home-products"></div>
+  </section>
+
+  <section class="mt-32">
+    <div class="section-head">
+      <div>
+        <h2>Buying with confidence</h2>
+        <p>Simple, safe and transparent</p>
+      </div>
+    </div>
+    <div class="trust-row">
+      <div class="trust-item">
+        <svg class="ic" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg>
+        Admin-reviewed listings
+      </div>
+      <div class="trust-item">
+        <svg class="ic" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+        Private safety rooms
+      </div>
+      <div class="trust-item">
+        <svg class="ic" viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.4 8.6 8.6 0 0 1-3.9-.9L3 21l1.9-5.4a8.4 8.4 0 1 1 16.1-4.1Z"/></svg>
+        Chat before you buy
+      </div>
+      <div class="trust-item">
+        <svg class="ic" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>
+        No hidden charges
+      </div>
+    </div>
+  </section>
+
+  <section class="mt-32">
+    <div class="section-head">
+      <div>
+        <h2>Sell in 3 steps</h2>
+        <p>From your phone to a buyer, fast</p>
+      </div>
+    </div>
+    <div class="field-grid two">
+      <div class="card card-pad">
+        <span class="chip chip-primary">Step 1</span>
+        <h3 class="card-title mt-8">List your phone</h3>
+        <p class="muted small mt-8">Add photos, condition and your asking price. Takes under two minutes.</p>
+      </div>
+      <div class="card card-pad">
+        <span class="chip chip-primary">Step 2</span>
+        <h3 class="card-title mt-8">Get approved</h3>
+        <p class="muted small mt-8">Our admin team checks the listing so buyers only see genuine phones.</p>
+      </div>
+      <div class="card card-pad">
+        <span class="chip chip-primary">Step 3</span>
+        <h3 class="card-title mt-8">Chat &amp; sell</h3>
+        <p class="muted small mt-8">Buyers message you in a private safety room and you close the deal.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <div class="brand"><span class="brand-mark">S</span><span class="brand-name">SecondHand<span>Market</span></span></div>
+      <div class="footer-copy mt-8">© 2026 SecondHand Market. All rights reserved.</div>
+    </div>
+    <div class="footer-links">
+      <a href="/products.html">Browse</a>
+      <a href="/seller.html">Sell</a>
+      <a href="/chat.html">Messages</a>
+      <a href="/cart.html">Cart</a>
+      <a href="/privacy.html">Privacy</a>
+      <a href="/terms.html">Terms</a>
+    </div>
+  </div>
+</footer>
+
+<nav class="bottom-nav" aria-label="Main navigation">
+  <a href="/" data-nav="home">
+    <svg class="ic" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2h-4v-7H9v7H5a2 2 0 0 1-2-2Z"/></svg>
+    <span>Home</span>
+  </a>
+  <a href="/products.html" data-nav="browse">
+    <svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <span>Browse</span>
+  </a>
+  <a href="/seller.html" data-nav="sell" class="nav-fab">
+    <span class="fab-circle"><svg class="ic" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>
+    <span>Sell</span>
+  </a>
+  <a href="/chat.html" data-nav="chat">
+    <svg class="ic" viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.4 8.6 8.6 0 0 1-3.9-.9L3 21l1.9-5.4a8.4 8.4 0 1 1 16.1-4.1Z"/></svg>
+    <span>Chat</span>
+  </a>
+  <a href="/profile.html" data-nav="profile">
+    <svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+    <span>Profile</span>
+  </a>
+</nav>
+
+<script src="/js/app.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  loadProducts('#home-products', { sort: 'newest' });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#4f46e5">
+<title>Admin — SecondHand Market</title>
+<link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/"><span class="brand-mark">S</span><span class="brand-name">SecondHand<span>Market</span></span></a>
+    <form class="search-form" id="search-form" role="search">
+      <svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="top-search" type="search" placeholder="Search phones, brands, models" autocomplete="off" aria-label="Search">
+      <button class="search-go" type="submit" aria-label="Search"><svg class="ic ic-sm" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></button>
+    </form>
+    <div class="header-actions">
+      <a class="icon-btn" id="cart-link" href="/cart.html" aria-label="Cart">
+        <svg class="ic" viewBox="0 0 24 24"><path d="M6 8h12l-1 12H7L6 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+        <span class="badge-count" id="cart-badge">0</span>
+      </a>
+      <a class="icon-btn hide-sm" href="/chat.html" aria-label="Messages"><svg class="ic" viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.4 8.6 8.6 0 0 1-3.9-.9L3 21l1.9-5.4a8.4 8.4 0 1 1 16.1-4.1Z"/></svg></a>
+      <a class="avatar show" id="profile-link" href="/profile.html">A</a>
+      <span id="user-name" hidden>Admin</span>
+      <div id="guest-actions" class="guest-actions" style="display:none"><a class="btn btn-soft btn-sm" href="/login.html">Sign in</a></div>
+      <div id="authed-actions" class="authed-actions">
+        <a class="btn btn-soft btn-sm hide-sm" href="/seller.html">Sell</a>
+        <button class="btn btn-ghost btn-sm" id="logout-btn" type="button">Logout</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap page">
+  <section id="admin-gate" class="card card-pad" style="display:none;max-width:440px;margin:24px auto">
+    <h1 class="dash-title">Private admin room</h1>
+    <p class="dash-sub">Sign in with your admin account. This phone stays signed in for 30 days.</p>
+    <form id="login-form" class="mt-16" novalidate>
+      <div class="alert" id="login-alert" role="alert"></div>
+      <div class="field">
+        <label for="email">Email address</label>
+        <input class="field-input" id="email" name="email" type="email" inputmode="email"
+               autocomplete="email" placeholder="you@example.com" required>
+      </div>
+      <div class="field mt-16">
+        <label for="password">Password</label>
+        <input class="field-input" id="password" name="password" type="password"
+               autocomplete="current-password" placeholder="Your password" required>
+      </div>
+      <div class="form-foot mt-12">
+        <label class="check">
+          <input type="checkbox" name="remember" value="1" checked>
+          Keep me signed in
+        </label>
+        <span class="tiny dim">30 days on this phone</span>
+      </div>
+      <button class="btn btn-primary btn-lg btn-block" type="submit">Unlock admin room</button>
+    </form>
+    <p class="tiny muted mt-16">Only an admin account can open this room. The server refuses every other account.</p>
+  </section>
+
+  <div class="section-head">
+    <div>
+      <h1 class="dash-title">Admin dashboard</h1>
+      <p class="dash-sub">Review listings, manage people and keep the market clean.</p>
+    </div>
+    <a class="btn btn-ghost btn-sm" href="/products.html">View market</a>
+  </div>
+
+  <div class="stats" id="admin-stats">
+    <div class="stat"><div class="skel" style="height:12px;width:60%"></div><div class="skel mt-8" style="height:24px;width:40%"></div></div>
+    <div class="stat"><div class="skel" style="height:12px;width:60%"></div><div class="skel mt-8" style="height:24px;width:40%"></div></div>
+    <div class="stat"><div class="skel" style="height:12px;width:60%"></div><div class="skel mt-8" style="height:24px;width:40%"></div></div>
+    <div class="stat"><div class="skel" style="height:12px;width:60%"></div><div class="skel mt-8" style="height:24px;width:40%"></div></div>
+  </div>
+
+  <div class="pill-tabs mt-24" id="admin-tabs">
+    <button class="on" type="button" data-tab="pending">Approvals <span class="chip chip-warning" id="pending-count" style="margin-left:2px">0</span></button>
+    <button type="button" data-tab="listings">All listings</button>
+    <button type="button" data-tab="users">People</button>
+    <button type="button" data-tab="reports">Reports <span class="chip chip-danger" id="reports-count" style="margin-left:2px">0</span></button>
+  </div>
+
+  <section class="tab-panel on mt-16" id="tab-pending">
+    <div id="pending-list" class="stack gap-8"></div>
+  </section>
+
+  <section class="tab-panel mt-16" id="tab-listings">
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Phone</th><th>Seller</th><th>Price</th><th>Status</th><th>Actions</th></tr></thead>
+        <tbody id="products-body"><tr><td colspan="5" class="muted">Loading…</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="tab-panel mt-16" id="tab-users">
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Account</th><th>Privacy</th><th>Role</th><th>Status</th><th>Actions</th></tr></thead>
+        <tbody id="users-body"><tr><td colspan="5" class="muted">Loading…</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="tab-panel mt-16" id="tab-reports">
+    <div id="reports-list" class="stack gap-8"></div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div><div class="brand"><span class="brand-mark">S</span><span class="brand-name">SecondHand<span>Market</span></span></div><div class="footer-copy mt-8">© 2026 SecondHand Market</div></div>
+    <div class="footer-links"><a href="/">Home</a><a href="/products.html">Browse</a><a href="/chat.html">Messages</a><a href="/profile.html">Profile</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a></div>
+  </div>
+</footer>
+
+<script src="/js/app.js"></script>
+<script>
+const STATUS_CHIP = { approved: 'chip-success', pending: 'chip-warning', rejected: 'chip-danger', suspended: 'chip-danger' };
+let allProducts = [];
+
+function statusChip(s) { return `<span class="chip ${STATUS_CHIP[s] || ''}">${escapeHtml(s || 'pending')}</span>`; }
+
+function listingCard(p) {
+  return `
+    <div class="list-item">
+      <div class="thumb">${p.images && p.images[0] ? `<img src="${escAttr(p.images[0])}" alt="${escAttr(p.title)}">` : '<div class="ph">📱</div>'}</div>
+      <div style="flex:1;min-width:0">
+        <div class="bold" style="font-size:13.5px">${escapeHtml(p.title)}</div>
+        <div class="tiny muted">${escapeHtml(p.seller_name || 'Seller')} • ${formatMoney(p.price)} • ${escapeHtml(p.condition || '')}</div>
+        <div class="mt-8">${statusChip(p.status)}</div>
+      </div>
+      <div class="row gap-8" style="flex-wrap:wrap;justify-content:flex-end">
+        <a class="btn btn-ghost btn-xs" href="/product.html?id=${escAttr(p.id)}">View</a>
+        <button class="btn btn-primary btn-xs" type="button" data-approve="${escAttr(p.id)}">Approve</button>
+        <button class="btn btn-danger btn-xs" type="button" data-reject="${escAttr(p.id)}">Reject</button>
+      </div>
+    </div>`;
+}
+
+async function loadStats() {
+  try {
+    const { stats: s } = await api('/admin/stats');
+    document.getElementById('admin-stats').innerHTML = `
+      <div class="stat"><div class="lbl">People</div><div class="val">${s.users}</div></div>
+      <div class="stat"><div class="lbl">Listings</div><div class="val">${s.products}</div></div>
+      <div class="stat"><div class="lbl">Pending review</div><div class="val" style="color:var(--warning)">${s.pending_listings}</div></div>
+      <div class="stat"><div class="lbl">Open reports</div><div class="val" style="color:var(--danger)">${s.open_reports}</div></div>`;
+    document.getElementById('pending-count').textContent = s.pending_listings;
+    document.getElementById('reports-count').textContent = s.open_reports;
+  } catch (e) {}
+}
+
+async function loadProducts() {
+  try {
+    const d = await api('/admin/products');
+    allProducts = d.products || [];
+    const pending = allProducts.filter((p) => p.status === 'pending');
+    document.getElementById('pending-list').innerHTML = pending.length
+      ? pending.map(listingCard).join('')
+      : '<div class="empty"><div class="em-ic">✅</div><h3>All caught up</h3><p>No listings waiting for review.</p></div>';
+    document.getElementById('pending-count').textContent = pending.length;
+
+    document.getElementById('products-body').innerHTML = allProducts.length
+      ? allProducts.map((p) => `
+        <tr>
+          <td><div class="row gap-8"><div style="width:38px;height:38px;border-radius:8px;overflow:hidden;background:var(--surface-2);flex:none">${p.images && p.images[0] ? `<img src="${escAttr(p.images[0])}" alt="" style="width:100%;height:100%;object-fit:cover">` : ''}</div><span>${escapeHtml(p.title)}</span></div></td>
+          <td>${escapeHtml(p.seller_name || '')}</td>
+          <td>${formatMoney(p.price)}</td>
+          <td>${statusChip(p.status)}</td>
+          <td><div class="td-actions">
+            ${p.status !== 'approved' ? `<button class="btn btn-primary btn-xs" type="button" data-approve="${escAttr(p.id)}">Approve</button>` : ''}
+            ${p.status === 'approved' ? `<button class="btn btn-ghost btn-xs" type="button" data-suspend="${escAttr(p.id)}">Suspend</button>` : ''}
+            <button class="btn btn-danger btn-xs" type="button" data-del="${escAttr(p.id)}">Delete</button>
+          </div></td>
+        </tr>`).join('')
+      : '<tr><td colspan="5" class="muted">No listings yet.</td></tr>';
+  } catch (e) {
+    document.getElementById('pending-list').innerHTML = `<div class="empty"><h3>Could not load listings</h3><p>${escapeHtml(e.message)}</p></div>`;
+  }
+}
+
+async function loadUsers() {
+  try {
+    const d = await api('/admin/users');
+    const users = d.users || [];
+    document.getElementById('users-body').innerHTML = users.map((u) => `
+      <tr>
+        <td><div>${escapeHtml(u.name)}</div><div class="tiny muted">${u.self ? 'You' : String(u.id).slice(0, 8)}</div></td>
+        <td><div class="tiny muted">${u.self ? 'Your own account' : 'Personal data hidden'}</div></td>
+        <td>
+          ${u.role === 'admin' ? '<span class="chip chip-primary">admin</span>' : `
+          <select class="select-mini" data-role="${escAttr(u.id)}">
+            <option value="customer" ${u.role === 'customer' ? 'selected' : ''}>Customer</option>
+            <option value="seller" ${u.role === 'seller' ? 'selected' : ''}>Seller</option>
+          </select>`}
+        </td>
+        <td>${u.is_banned ? '<span class="chip chip-danger">banned</span>' : '<span class="chip chip-success">active</span>'}</td>
+        <td><div class="td-actions">
+          ${u.role === 'admin' ? '' : `<button class="btn ${u.is_banned ? 'btn-ghost' : 'btn-danger'} btn-xs" type="button" data-ban="${escAttr(u.id)}" data-banned="${u.is_banned ? '1' : '0'}">${u.is_banned ? 'Unban' : 'Ban'}</button>`}
+        </div></td>
+      </tr>`).join('');
+  } catch (e) {
+    document.getElementById('users-body').innerHTML = `<tr><td colspan="5" class="muted">${escapeHtml(e.message)}</td></tr>`;
+  }
+}
+
+async function loadReports() {
+  try {
+    const d = await api('/admin/reports');
+    const reports = d.reports || [];
+    document.getElementById('reports-list').innerHTML = reports.length
+      ? reports.map((r) => `
+        <div class="list-item" style="align-items:flex-start">
+          <div style="flex:1;min-width:0">
+            <div class="bold" style="font-size:13.5px">${escapeHtml(r.reason || 'Report')}</div>
+            <div class="tiny muted mt-8">By ${escapeHtml(r.reporter_label || 'user')}${r.reported_label ? ' about ' + escapeHtml(r.reported_label) : ''}${r.listing_title ? ' • ' + escapeHtml(r.listing_title) : ''}</div>
+            ${r.details ? `<div class="small mt-8">${escapeHtml(r.details)}</div>` : ''}
+          </div>
+          <div class="row gap-8">
+            <button class="btn btn-primary btn-xs" type="button" data-resolve="${escAttr(r.id)}">Resolve</button>
+            <button class="btn btn-ghost btn-xs" type="button" data-dismiss="${escAttr(r.id)}">Dismiss</button>
+          </div>
+        </div>`).join('')
+      : '<div class="empty"><div class="em-ic">🛡️</div><h3>No open reports</h3><p>The market is calm right now.</p></div>';
+    document.getElementById('reports-count').textContent = reports.length;
+  } catch (e) {
+    document.getElementById('reports-list').innerHTML = `<div class="empty"><h3>Could not load reports</h3><p>${escapeHtml(e.message)}</p></div>`;
+  }
+}
+
+async function setStatus(id, status) {
+  try {
+    await api('/admin/products/' + id + '/status', { method: 'PUT', body: JSON.stringify({ status }) });
+    showToast('Listing ' + status);
+    loadProducts(); loadStats();
+  } catch (e) { showToast(e.message, true); }
+}
+
+document.body.addEventListener('click', async (e) => {
+  const approve = e.target.closest('[data-approve]');
+  const reject = e.target.closest('[data-reject]');
+  const suspend = e.target.closest('[data-suspend]');
+  const del = e.target.closest('[data-del]');
+  const ban = e.target.closest('[data-ban]');
+  const resolve = e.target.closest('[data-resolve]');
+  const dismiss = e.target.closest('[data-dismiss]');
+
+  if (approve) return setStatus(approve.dataset.approve, 'approved');
+  if (reject) return setStatus(reject.dataset.reject, 'rejected');
+  if (suspend) return setStatus(suspend.dataset.suspend, 'suspended');
+
+  if (del) {
+    if (!confirm('Delete this listing permanently?')) return;
+    try {
+      await api('/admin/products/' + del.dataset.del, { method: 'DELETE' });
+      showToast('Listing deleted');
+      loadProducts(); loadStats();
+    } catch (err) { showToast(err.message, true); }
+    return;
+  }
+
+  if (ban) {
+    const banned = ban.dataset.banned === '1';
+    if (!confirm(banned ? 'Unban this user?' : 'Ban this user? They will not be able to sign in.')) return;
+    try {
+      await api('/admin/users/' + ban.dataset.ban + '/ban', { method: 'PUT', body: JSON.stringify({ banned: !banned }) });
+      showToast(banned ? 'User unbanned' : 'User banned');
+      loadUsers();
+    } catch (err) { showToast(err.message, true); }
+    return;
+  }
+
+  if (resolve || dismiss) {
+    const id = (resolve || dismiss).dataset[resolve ? 'resolve' : 'dismiss'];
+    try {
+      await api('/admin/reports/' + id, { method: 'PUT', body: JSON.stringify({ status: resolve ? 'resolved' : 'dismissed' }) });
+      showToast('Report updated');
+      loadReports(); loadStats();
+    } catch (err) { showToast(err.message, true); }
+  }
+});
+
+document.getElementById('users-body').addEventListener('change', async (e) => {
+  const sel = e.target.closest('[data-role]');
+  if (!sel) return;
+  try {
+    await api('/admin/users/' + sel.dataset.role + '/role', { method: 'PUT', body: JSON.stringify({ role: sel.value }) });
+    showToast('Role updated');
+  } catch (err) {
+    showToast(err.message, true);
+    loadUsers();
+  }
+});
+
+document.getElementById('admin-tabs').addEventListener('click', (e) => {
+  const btn = e.target.closest('[data-tab]');
+  if (!btn) return;
+  document.querySelectorAll('#admin-tabs button').forEach((b) => b.classList.toggle('on', b === btn));
+  document.querySelectorAll('.tab-panel').forEach((p) => p.classList.toggle('on', p.id === 'tab-' + btn.dataset.tab));
+});
+
+// Keep the dashboard hidden until auth is known, so the secret room never
+// flashes admin widgets to a signed-out visitor.
+const adminGate = document.getElementById('admin-gate');
+const adminPanels = Array.from(document.querySelectorAll('main > *')).filter((el) => el !== adminGate);
+adminPanels.forEach((el) => { el.style.display = 'none'; });
+
+(async () => {
+  await window.authReady;
+  if (!currentUser()) {
+    adminGate.style.display = '';
+    const f = document.getElementById('login-form');
+    if (f) f.dataset.next = location.pathname;
+    return;
+  }
+  if (currentUser().role !== 'admin') {
+    document.querySelector('main').innerHTML = `
+      <div class="empty" style="margin-top:30px">
+        <div class="em-ic">🔒</div>
+        <h3>Admin access only</h3>
+        <p>This room is for marketplace moderators.</p>
+        <div class="empty-actions"><a class="btn btn-primary btn-sm" href="/">Back to market</a></div>
+      </div>`;
+    return;
+  }
+  adminPanels.forEach((el) => { el.style.display = ''; });
+  loadStats();
+  loadProducts();
+  loadUsers();
+  loadReports();
+})();
+</script>
+</body>
+</html>

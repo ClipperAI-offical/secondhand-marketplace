@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#4f46e5">
+<title>Phone details — SecondHand Market</title>
+<link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/"><span class="brand-mark">S</span><span class="brand-name">SecondHand<span>Market</span></span></a>
+    <form class="search-form" id="search-form" role="search">
+      <svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="top-search" type="search" placeholder="Search phones, brands, models" autocomplete="off" aria-label="Search">
+      <button class="search-go" type="submit" aria-label="Search"><svg class="ic ic-sm" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></button>
+    </form>
+    <div class="header-actions">
+      <a class="icon-btn" id="cart-link" href="/cart.html" aria-label="Cart">
+        <svg class="ic" viewBox="0 0 24 24"><path d="M6 8h12l-1 12H7L6 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+        <span class="badge-count" id="cart-badge">0</span>
+      </a>
+      <a class="icon-btn hide-sm" href="/chat.html" aria-label="Messages"><svg class="ic" viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.4 8.6 8.6 0 0 1-3.9-.9L3 21l1.9-5.4a8.4 8.4 0 1 1 16.1-4.1Z"/></svg></a>
+      <a class="avatar" id="profile-link" href="/profile.html">U</a>
+      <span id="user-name" hidden>User</span>
+      <div id="guest-actions" class="guest-actions"><a class="btn btn-soft btn-sm" href="/login.html">Sign in</a></div>
+      <div id="authed-actions" class="authed-actions" style="display:none">
+        <a class="btn btn-soft btn-sm hide-sm" href="/seller.html">Sell</a>
+        <button class="btn btn-ghost btn-sm" id="logout-btn" type="button">Logout</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap page">
+  <div class="row gap-8 mb-16">
+    <a class="btn btn-ghost btn-sm" href="/products.html">
+      <svg class="ic ic-sm" viewBox="0 0 24 24"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+      Back to phones
+    </a>
+  </div>
+  <div id="detail-container"><div class="detail"><div class="skel" style="aspect-ratio:1/1;border-radius:22px"></div><div><div class="skel" style="height:26px;width:70%;margin-bottom:12px"></div><div class="skel" style="height:34px;width:40%"></div></div></div></div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div><div class="brand"><span class="brand-mark">S</span><span class="brand-name">SecondHand<span>Market</span></span></div><div class="footer-copy mt-8">© 2026 SecondHand Market</div></div>
+    <div class="footer-links"><a href="/">Home</a><a href="/products.html">Browse</a><a href="/chat.html">Messages</a><a href="/cart.html">Cart</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a></div>
+  </div>
+</footer>
+
+<nav class="bottom-nav" aria-label="Main navigation">
+  <a href="/" data-nav="home"><svg class="ic" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2h-4v-7H9v7H5a2 2 0 0 1-2-2Z"/></svg><span>Home</span></a>
+  <a href="/products.html" data-nav="browse"><svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Browse</span></a>
+  <a href="/seller.html" data-nav="sell" class="nav-fab"><span class="fab-circle"><svg class="ic" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span><span>Sell</span></a>
+  <a href="/chat.html" data-nav="chat"><svg class="ic" viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.4 8.6 8.6 0 0 1-3.9-.9L3 21l1.9-5.4a8.4 8.4 0 1 1 16.1-4.1Z"/></svg><span>Chat</span></a>
+  <a href="/profile.html" data-nav="profile"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>Profile</span></a>
+</nav>
+
+<script src="/js/app.js"></script>
+<script>
+const pid = new URLSearchParams(location.search).get('id');
+
+function galleryHtml(p) {
+  const imgs = Array.isArray(p.images) ? p.images.filter(Boolean) : [];
+  if (!imgs.length) return '<div class="gallery"><div class="ph">📱</div></div>';
+  return `
+    <div class="gallery"><img id="main-img" src="${escAttr(imgs[0])}" alt="${escAttr(p.title)}"></div>
+    ${imgs.length > 1 ? `<div class="thumbs">${imgs.map((src, i) =>
+      `<button type="button" class="${i === 0 ? 'on' : ''}" data-thumb="${escAttr(src)}"><img src="${escAttr(src)}" alt=""></button>`).join('')}</div>` : ''}`;
+}
+
+async function load() {
+  const box = document.getElementById('detail-container');
+  if (!pid) {
+    box.innerHTML = `<div class="empty"><div class="em-ic">🔎</div><h3>Phone not found</h3><p>That link looks incomplete.</p><a class="btn btn-primary btn-sm" href="/products.html">Browse phones</a></div>`;
+    return;
+  }
+  try {
+    const d = await fetch('/api/products/' + encodeURIComponent(pid)).then((r) => r.json());
+    if (!d.success || !d.product) throw new Error(d.message || 'Phone not found');
+    const p = d.product;
+    document.title = p.title + ' — SecondHand Market';
+    box.innerHTML = `
+      <div class="detail">
+        <div>${galleryHtml(p)}</div>
+        <div class="detail-info">
+          <div class="detail-meta">
+            <span class="chip chip-primary">${escapeHtml(p.condition || 'Used')}</span>
+            ${p.brand ? `<span class="chip">${escapeHtml(p.brand)}</span>` : ''}
+            ${p.ram_storage ? `<span class="chip">${escapeHtml(p.ram_storage)}</span>` : ''}
+          </div>
+          <h1>${escapeHtml(p.title)}</h1>
+          <div class="detail-price">${formatMoney(p.price)}</div>
+          <div class="row gap-8 muted small">
+            <svg class="ic ic-sm" viewBox="0 0 24 24"><path d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+            ${escapeHtml(p.seller_city || 'Location not shared')}
+            <span>•</span>
+            ${p.views || 0} views
+          </div>
+
+          <div class="seller-box">
+            <div class="seller-av">${escapeHtml((p.seller_name || 'S').charAt(0).toUpperCase())}</div>
+            <div style="flex:1;min-width:0">
+              <div class="bold">${escapeHtml(p.seller_name || 'Seller')}</div>
+              <div class="muted tiny">Verified seller • replies in chat</div>
+            </div>
+            <span class="chip chip-success">
+              <svg class="ic ic-sm" viewBox="0 0 24 24"><path d="m20 6-11 11-5-5"/></svg>
+              Active
+            </span>
+          </div>
+
+          <p class="detail-desc">${escapeHtml(p.description || 'The seller has not added a description yet. Message them for more details.')}</p>
+
+          <div class="detail-actions">
+            <button class="btn btn-primary btn-lg" type="button" data-add="${escAttr(p.id)}">
+              <svg class="ic" viewBox="0 0 24 24"><path d="M6 8h12l-1 12H7L6 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+              Add to cart
+            </button>
+            <button class="btn btn-soft btn-lg" type="button" data-chat="${escAttr(p.id)}" data-seller="${escAttr(p.seller_id || '')}">
+              <svg class="ic" viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.4 8.6 8.6 0 0 1-3.9-.9L3 21l1.9-5.4a8.4 8.4 0 1 1 16.1-4.1Z"/></svg>
+              Chat with seller
+            </button>
+          </div>
+
+          <div class="notice mt-16">
+            <svg class="ic ic-sm" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg>
+            <span>Always inspect the phone and meet in a public place. Never pay in advance.</span>
+          </div>
+          <p class="tiny dim mt-12">Listed ${new Date(p.created_at).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}</p>
+        </div>
+      </div>`;
+
+    box.querySelectorAll('[data-thumb]').forEach((b) => b.addEventListener('click', () => {
+      document.getElementById('main-img').src = b.dataset.thumb;
+      box.querySelectorAll('[data-thumb]').forEach((x) => x.classList.toggle('on', x === b));
+    }));
+  } catch (e) {
+    box.innerHTML = `<div class="empty"><div class="em-ic">⚠️</div><h3>Could not load this phone</h3><p>${escapeHtml(e.message)}</p><a class="btn btn-primary btn-sm" href="/products.html">Browse phones</a></div>`;
+  }
+}
+document.addEventListener('DOMContentLoaded', load);
+</script>
+</body>
+</html>

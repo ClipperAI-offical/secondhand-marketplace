@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#4f46e5">
+<title>Your profile — SecondHand Market</title>
+<link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/"><span class="brand-mark">S</span><span class="brand-name">SecondHand<span>Market</span></span></a>
+    <form class="search-form" id="search-form" role="search">
+      <svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="top-search" type="search" placeholder="Search phones, brands, models" autocomplete="off" aria-label="Search">
+      <button class="search-go" type="submit" aria-label="Search"><svg class="ic ic-sm" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></button>
+    </form>
+    <div class="header-actions">
+      <a class="icon-btn" id="cart-link" href="/cart.html" aria-label="Cart">
+        <svg class="ic" viewBox="0 0 24 24"><path d="M6 8h12l-1 12H7L6 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+        <span class="badge-count" id="cart-badge">0</span>
+      </a>
+      <a class="icon-btn hide-sm" href="/chat.html" aria-label="Messages"><svg class="ic" viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.4 8.6 8.6 0 0 1-3.9-.9L3 21l1.9-5.4a8.4 8.4 0 1 1 16.1-4.1Z"/></svg></a>
+      <a class="avatar show" id="profile-link" href="/profile.html">U</a>
+      <span id="user-name" hidden>User</span>
+      <div id="guest-actions" class="guest-actions"><a class="btn btn-soft btn-sm" href="/login.html">Sign in</a></div>
+      <div id="authed-actions" class="authed-actions" style="display:none">
+        <a class="btn btn-soft btn-sm hide-sm" href="/seller.html">Sell</a>
+        <button class="btn btn-ghost btn-sm" id="logout-btn" type="button">Logout</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap page">
+  <div id="profile-gate" class="empty hide">
+    <div class="em-ic"><svg class="ic ic-lg" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div>
+    <h3>Sign in to view your profile</h3>
+    <p>Your favourites, listings and account settings live here.</p>
+    <div class="empty-actions"><a class="btn btn-primary btn-sm" href="/login.html?next=/profile.html">Sign in</a></div>
+  </div>
+
+  <div id="profile-body" class="hide">
+    <div class="profile-grid">
+      <aside>
+        <div class="card card-pad profile-card">
+          <div class="profile-av" id="profile-av">U</div>
+          <div class="profile-name" id="profile-name">User</div>
+          <div class="profile-mail" id="profile-email">—</div>
+          <div class="mt-8"><span class="chip chip-primary" id="profile-role">customer</span> <span class="chip" id="profile-joined">—</span></div>
+
+          <div class="profile-links">
+            <button type="button" class="on" data-tab="overview"><svg class="ic ic-sm" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2h-4v-7H9v7H5a2 2 0 0 1-2-2Z"/></svg> Overview</button>
+            <button type="button" data-tab="edit"><svg class="ic ic-sm" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg> Edit profile</button>
+            <button type="button" data-tab="security"><svg class="ic ic-sm" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg> Password &amp; security</button>
+            <button type="button" data-tab="favourites"><svg class="ic ic-sm" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21.2l7.8-7.8 1-1a5.5 5.5 0 0 0 0-7.8Z"/></svg> Favourites</button>
+            <a href="/seller.html"><svg class="ic ic-sm" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg> My listings</a>
+            <button type="button" class="danger" id="profile-logout"><svg class="ic ic-sm" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg> Sign out</button>
+          </div>
+        </div>
+      </aside>
+
+      <div>
+        <section class="tab-panel on" id="tab-overview">
+          <div class="section-head">
+            <div><h1 class="dash-title">Your account</h1><p class="dash-sub">A quick look at what is linked to your profile.</p></div>
+          </div>
+          <div class="card card-pad">
+            <div class="kv"><span>Full name</span><b id="ov-name">—</b></div>
+            <div class="kv"><span>Email</span><b id="ov-email">—</b></div>
+            <div class="kv"><span>Phone</span><b id="ov-phone">—</b></div>
+            <div class="kv"><span>City</span><b id="ov-city">—</b></div>
+            <div class="kv"><span>Address</span><b id="ov-address">—</b></div>
+            <div class="kv"><span>Account type</span><b id="ov-role">—</b></div>
+          </div>
+
+          <div class="stats mt-16" id="profile-stats">
+            <div class="stat"><div class="lbl">Favourites</div><div class="val" id="stat-likes">0</div></div>
+            <div class="stat"><div class="lbl">Listings</div><div class="val" id="stat-listings">0</div></div>
+          </div>
+
+          <div class="card card-pad mt-16">
+            <div class="row between">
+              <div>
+                <div class="bold">Seller tools</div>
+                <p class="tiny muted mt-8">List a phone and reach buyers directly. Free, always.</p>
+              </div>
+              <a class="btn btn-primary btn-sm" href="/seller.html" id="seller-cta">Open seller hub</a>
+            </div>
+          </div>
+
+        </section>
+
+        <section class="tab-panel" id="tab-edit">
+          <div class="section-head">
+            <div><h2 class="dash-title">Edit profile</h2><p class="dash-sub">Buyers see your name and city on your listings.</p></div>
+          </div>
+          <form class="card card-pad" id="edit-form" novalidate>
+            <div class="alert" id="edit-alert" role="alert"></div>
+            <div class="field">
+              <label for="edit-name">Full name</label>
+              <input class="field-input" id="edit-name" name="name" maxlength="80" required>
+            </div>
+            <div class="field-grid two mt-16">
+              <div class="field">
+                <label for="edit-phone">Phone number</label>
+                <input class="field-input" id="edit-phone" name="phone" type="tel" inputmode="tel" required>
+              </div>
+              <div class="field">
+                <label for="edit-city">City</label>
+                <input class="field-input" id="edit-city" name="city" type="text">
+              </div>
+            </div>
+            <div class="field mt-16">
+              <label for="edit-address">Address <span class="muted">(only shared when you choose)</span></label>
+              <textarea class="field-input" id="edit-address" name="address" maxlength="200"></textarea>
+            </div>
+            <button class="btn btn-primary btn-lg btn-block mt-24" id="edit-submit" type="submit">Save changes</button>
+          </form>
+        </section>
+
+        <section class="tab-panel" id="tab-security">
+          <div class="section-head">
+            <div><h2 class="dash-title">Password &amp; security</h2><p class="dash-sub">Use a strong password you do not reuse anywhere else.</p></div>
+          </div>
+          <form class="card card-pad" id="password-form" novalidate>
+            <div class="alert" id="password-alert" role="alert"></div>
+            <div class="field">
+              <label for="current-password">Current password</label>
+              <input class="field-input" id="current-password" name="currentPassword" type="password" autocomplete="current-password" required>
+            </div>
+            <div class="field mt-16">
+              <label for="new-password">New password</label>
+              <input class="field-input" id="new-password" name="newPassword" type="password" autocomplete="new-password"
+                     required data-strength="new-pw-strength">
+              <div class="strength" id="new-pw-strength" data-score="0" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+              <div class="strength-label" id="new-pw-strength-label"></div>
+              <div class="field-hint">At least 8 characters with upper &amp; lower case, a number and a symbol.</div>
+            </div>
+            <div class="field mt-16">
+              <label for="confirm-password">Confirm new password</label>
+              <input class="field-input" id="confirm-password" name="confirmPassword" type="password" autocomplete="new-password" required>
+            </div>
+            <button class="btn btn-primary btn-lg btn-block mt-24" id="password-submit" type="submit">Update password</button>
+          </form>
+
+          <div class="card card-pad mt-16">
+            <div class="bold">Session</div>
+            <p class="tiny muted mt-8">You are signed in with a secure, HttpOnly session cookie. Signing out clears it on this device.</p>
+            <button class="btn btn-danger btn-sm mt-12" type="button" id="session-logout">Sign out of this device</button>
+          </div>
+        </section>
+
+        <section class="tab-panel" id="tab-favourites">
+          <div class="section-head">
+            <div><h2 class="dash-title">Favourites</h2><p class="dash-sub">Phones you saved with the heart button.</p></div>
+            <a class="btn btn-ghost btn-sm" href="/products.html">Find more</a>
+          </div>
+          <div class="grid-products" id="likes-grid"></div>
+        </section>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div><div class="brand"><span class="brand-mark">S</span><span class="brand-name">SecondHand<span>Market</span></span></div><div class="footer-copy mt-8">© 2026 SecondHand Market</div></div>
+    <div class="footer-links"><a href="/">Home</a><a href="/products.html">Browse</a><a href="/chat.html">Messages</a><a href="/cart.html">Cart</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a></div>
+  </div>
+</footer>
+
+<nav class="bottom-nav" aria-label="Main navigation">
+  <a href="/" data-nav="home"><svg class="ic" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2h-4v-7H9v7H5a2 2 0 0 1-2-2Z"/></svg><span>Home</span></a>
+  <a href="/products.html" data-nav="browse"><svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Browse</span></a>
+  <a href="/seller.html" data-nav="sell" class="nav-fab"><span class="fab-circle"><svg class="ic" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span><span>Sell</span></a>
+  <a href="/chat.html" data-nav="chat"><svg class="ic" viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.4 8.6 8.6 0 0 1-3.9-.9L3 21l1.9-5.4a8.4 8.4 0 1 1 16.1-4.1Z"/></svg><span>Chat</span></a>
+  <a href="/profile.html" data-nav="profile"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>Profile</span></a>
+</nav>
+
+<script src="/js/app.js"></script>
+<script>
+function fill(u) {
+  document.getElementById('profile-av').textContent = (u.name || 'U').charAt(0).toUpperCase();
+  document.getElementById('profile-name').textContent = u.name || 'User';
+  document.getElementById('profile-email').textContent = u.email || '—';
+  document.getElementById('profile-role').textContent = u.role || 'customer';
+  document.getElementById('profile-joined').textContent = u.created_at
+    ? 'Joined ' + new Date(u.created_at).toLocaleDateString('en-IN', { month: 'short', year: 'numeric' }) : '';
+  document.getElementById('ov-name').textContent = u.name || '—';
+  document.getElementById('ov-email').textContent = u.email || '—';
+  document.getElementById('ov-phone').textContent = u.phone || '—';
+  document.getElementById('ov-city').textContent = u.city || 'Not set';
+  document.getElementById('ov-address').textContent = u.address || 'Not set';
+  document.getElementById('ov-role').textContent = u.role || 'customer';
+  document.getElementById('edit-name').value = u.name || '';
+  document.getElementById('edit-phone').value = u.phone || '';
+  document.getElementById('edit-city').value = u.city || '';
+  document.getElementById('edit-address').value = u.address || '';
+  const cta = document.getElementById('seller-cta');
+  cta.textContent = (u.role === 'seller' || u.role === 'admin') ? 'Open seller hub' : 'Become a seller';
+}
+
+async function loadLikes() {
+  const grid = document.getElementById('likes-grid');
+  try {
+    const d = await api('/products/likes/mine');
+    const likes = d.likes || [];
+    document.getElementById('stat-likes').textContent = likes.length;
+    if (!likes.length) {
+      grid.innerHTML = '<div class="empty" style="grid-column:1/-1"><div class="em-ic">💜</div><h3>No favourites yet</h3><p>Tap the heart on a phone to save it here.</p><a class="btn btn-primary btn-sm" href="/products.html">Browse phones</a></div>';
+      return;
+    }
+    grid.innerHTML = likes.map(productCard).join('');
+  } catch (e) {
+    grid.innerHTML = `<div class="empty" style="grid-column:1/-1"><h3>Could not load favourites</h3><p>${escapeHtml(e.message)}</p></div>`;
+  }
+}
+
+async function loadListingCount(role) {
+  if (role !== 'seller' && role !== 'admin') return;
+  try {
+    const d = await api('/products/seller/mine');
+    document.getElementById('stat-listings').textContent = (d.products || []).length;
+  } catch (e) {}
+}
+
+document.querySelectorAll('.profile-links [data-tab]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.profile-links [data-tab]').forEach((b) => b.classList.toggle('on', b === btn));
+    document.querySelectorAll('.tab-panel').forEach((p) => p.classList.toggle('on', p.id === 'tab-' + btn.dataset.tab));
+    if (btn.dataset.tab === 'favourites') loadLikes();
+  });
+});
+
+document.getElementById('edit-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const form = e.target;
+  const alertEl = document.getElementById('edit-alert');
+  const btn = document.getElementById('edit-submit');
+  hideAlert(alertEl);
+  setLoading(btn, true, 'Saving…');
+  try {
+    await api('/auth/profile', {
+      method: 'PUT',
+      body: JSON.stringify({
+        name: form.name.value.trim(),
+        phone: form.phone.value.trim(),
+        city: form.city.value.trim(),
+        address: form.address.value.trim()
+      })
+    });
+    showAlert(alertEl, 'Profile saved.', 'success');
+    showToast('Profile updated');
+    setTimeout(() => location.reload(), 700);
+  } catch (err) {
+    showAlert(alertEl, err.message);
+    setLoading(btn, false);
+  }
+});
+
+document.getElementById('password-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const form = e.target;
+  const alertEl = document.getElementById('password-alert');
+  const btn = document.getElementById('password-submit');
+  hideAlert(alertEl);
+
+  if (form.newPassword.value !== form.confirmPassword.value) {
+    showAlert(alertEl, 'New passwords do not match.');
+    form.confirmPassword.focus();
+    return;
+  }
+
+  setLoading(btn, true, 'Updating…');
+  try {
+    await api('/auth/change-password', {
+      method: 'POST',
+      body: JSON.stringify({ currentPassword: form.currentPassword.value, newPassword: form.newPassword.value })
+    });
+    form.reset();
+    showAlert(alertEl, 'Password updated. Use it next time you sign in.', 'success');
+    showToast('Password changed');
+  } catch (err) {
+    showAlert(alertEl, err.message);
+  } finally {
+    setLoading(btn, false);
+  }
+});
+
+document.getElementById('profile-logout').addEventListener('click', () => {
+  api('/auth/logout', { method: 'POST' }).finally(() => { location.href = '/'; });
+});
+document.getElementById('session-logout').addEventListener('click', () => {
+  api('/auth/logout', { method: 'POST' }).finally(() => { location.href = '/'; });
+});
+
+(async () => {
+  await window.authReady;
+  if (!currentUser()) {
+    document.getElementById('profile-gate').classList.remove('hide');
+    return;
+  }
+  document.getElementById('profile-body').classList.remove('hide');
+  try {
+    const d = await api('/auth/me');
+    fill(d.user);
+    loadListingCount(d.user.role);
+    loadLikes();
+  } catch (e) {
+    fill(currentUser());
+    loadLikes();
+  }
+})();
+</script>
+</body>
+</html>

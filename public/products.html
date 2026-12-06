@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#4f46e5">
+<title>Browse phones — SecondHand Market</title>
+<link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/">
+      <span class="brand-mark">S</span>
+      <span class="brand-name">SecondHand<span>Market</span></span>
+    </a>
+    <form class="search-form" id="search-form" role="search">
+      <svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="top-search" type="search" placeholder="Search phones, brands, models" autocomplete="off" aria-label="Search">
+      <button class="search-go" type="submit" aria-label="Search">
+        <svg class="ic ic-sm" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+      </button>
+    </form>
+    <div class="header-actions">
+      <a class="icon-btn" id="cart-link" href="/cart.html" aria-label="Cart">
+        <svg class="ic" viewBox="0 0 24 24"><path d="M6 8h12l-1 12H7L6 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+        <span class="badge-count" id="cart-badge">0</span>
+      </a>
+      <a class="icon-btn hide-sm" href="/chat.html" aria-label="Messages">
+        <svg class="ic" viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.4 8.6 8.6 0 0 1-3.9-.9L3 21l1.9-5.4a8.4 8.4 0 1 1 16.1-4.1Z"/></svg>
+      </a>
+      <a class="avatar" id="profile-link" href="/profile.html">U</a>
+      <span id="user-name" hidden>User</span>
+      <div id="guest-actions" class="guest-actions">
+        <a class="btn btn-soft btn-sm" href="/login.html">Sign in</a>
+      </div>
+      <div id="authed-actions" class="authed-actions" style="display:none">
+        <a class="btn btn-soft btn-sm hide-sm" href="/seller.html">Sell</a>
+        <button class="btn btn-ghost btn-sm" id="logout-btn" type="button">Logout</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap page">
+  <div class="section-head">
+    <div>
+      <h1 style="font-size:24px;font-weight:850;letter-spacing:-.03em">Available phones</h1>
+      <p id="result-count">Loading listings…</p>
+    </div>
+    <a class="btn btn-primary btn-sm" href="/seller.html">
+      <svg class="ic ic-sm" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+      List yours
+    </a>
+  </div>
+
+  <div class="filters">
+    <div class="field">
+      <label for="filter-brand">Brand</label>
+      <select id="filter-brand" class="field-input">
+        <option value="">All brands</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="filter-condition">Condition</label>
+      <select id="filter-condition" class="field-input">
+        <option value="">Any condition</option>
+        <option value="Like New">Like new</option>
+        <option value="Good">Good</option>
+        <option value="Fair">Fair</option>
+        <option value="Poor">Poor</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="filter-min">Min ₹</label>
+      <input id="filter-min" class="field-input" type="number" inputmode="numeric" min="0" placeholder="0">
+    </div>
+    <div class="field">
+      <label for="filter-max">Max ₹</label>
+      <input id="filter-max" class="field-input" type="number" inputmode="numeric" min="0" placeholder="Any">
+    </div>
+    <div class="field span-2">
+      <label for="filter-sort">Sort by</label>
+      <select id="filter-sort" class="field-input">
+        <option value="newest">Newest first</option>
+        <option value="price_low">Price: low to high</option>
+        <option value="price_high">Price: high to low</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="grid-products" id="products-list"></div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div>
+      <div class="brand"><span class="brand-mark">S</span><span class="brand-name">SecondHand<span>Market</span></span></div>
+      <div class="footer-copy mt-8">© 2026 SecondHand Market</div>
+    </div>
+    <div class="footer-links">
+      <a href="/">Home</a>
+      <a href="/seller.html">Sell</a>
+      <a href="/chat.html">Messages</a>
+      <a href="/cart.html">Cart</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a></div>
+  </div>
+</footer>
+
+<nav class="bottom-nav" aria-label="Main navigation">
+  <a href="/" data-nav="home"><svg class="ic" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2h-4v-7H9v7H5a2 2 0 0 1-2-2Z"/></svg><span>Home</span></a>
+  <a href="/products.html" data-nav="browse"><svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Browse</span></a>
+  <a href="/seller.html" data-nav="sell" class="nav-fab"><span class="fab-circle"><svg class="ic" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span><span>Sell</span></a>
+  <a href="/chat.html" data-nav="chat"><svg class="ic" viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.4 8.6 8.6 0 0 1-3.9-.9L3 21l1.9-5.4a8.4 8.4 0 1 1 16.1-4.1Z"/></svg><span>Chat</span></a>
+  <a href="/profile.html" data-nav="profile"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>Profile</span></a>
+</nav>
+
+<script src="/js/app.js"></script>
+<script>
+const params = new URLSearchParams(location.search);
+const initial = {
+  brand: params.get('brand') || '',
+  search: params.get('search') || '',
+  sort: params.get('sort') || 'newest'
+};
+document.getElementById('top-search').value = initial.search;
+
+async function loadBrands() {
+  try {
+    const meta = await fetch('/api/products/filters/meta').then((r) => r.json());
+    const sel = document.getElementById('filter-brand');
+    (meta.brands || []).forEach((b) => {
+      const o = document.createElement('option');
+      o.value = b;
+      o.textContent = b;
+      sel.appendChild(o);
+    });
+    sel.value = initial.brand;
+  } catch (e) {}
+}
+
+async function load() {
+  const q = new URLSearchParams();
+  const brand = document.getElementById('filter-brand').value;
+  const condition = document.getElementById('filter-condition').value;
+  const min = document.getElementById('filter-min').value;
+  const max = document.getElementById('filter-max').value;
+  const sort = document.getElementById('filter-sort').value;
+  if (brand) q.set('brand', brand);
+  if (condition) q.set('condition', condition);
+  if (min) q.set('min', min);
+  if (max) q.set('max', max);
+  if (initial.search) q.set('search', initial.search);
+  q.set('sort', sort);
+
+  await loadProducts('#products-list', Object.fromEntries(q));
+  const n = document.querySelectorAll('#products-list .p-card').length;
+  document.getElementById('result-count').textContent =
+    n + (n === 1 ? ' phone available' : ' phones available') + (initial.search ? ' for “' + initial.search + '”' : '');
+}
+
+let debounce;
+document.querySelectorAll('#filter-brand, #filter-condition, #filter-sort').forEach((el) =>
+  el.addEventListener('change', load));
+document.querySelectorAll('#filter-min, #filter-max').forEach((el) =>
+  el.addEventListener('input', () => { clearTimeout(debounce); debounce = setTimeout(load, 350); }));
+
+document.addEventListener('DOMContentLoaded', async () => {
+  await loadBrands();
+  await load();
+});
+</script>
+</body>
+</html>

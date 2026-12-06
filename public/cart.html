@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#4f46e5">
+<title>Your cart — SecondHand Market</title>
+<link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/"><span class="brand-mark">S</span><span class="brand-name">SecondHand<span>Market</span></span></a>
+    <form class="search-form" id="search-form" role="search">
+      <svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="top-search" type="search" placeholder="Search phones, brands, models" autocomplete="off" aria-label="Search">
+      <button class="search-go" type="submit" aria-label="Search"><svg class="ic ic-sm" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></button>
+    </form>
+    <div class="header-actions">
+      <a class="icon-btn active" id="cart-link" href="/cart.html" aria-label="Cart">
+        <svg class="ic" viewBox="0 0 24 24"><path d="M6 8h12l-1 12H7L6 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+        <span class="badge-count" id="cart-badge">0</span>
+      </a>
+      <a class="icon-btn hide-sm" href="/chat.html" aria-label="Messages"><svg class="ic" viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.4 8.6 8.6 0 0 1-3.9-.9L3 21l1.9-5.4a8.4 8.4 0 1 1 16.1-4.1Z"/></svg></a>
+      <a class="avatar" id="profile-link" href="/profile.html">U</a>
+      <span id="user-name" hidden>User</span>
+      <div id="guest-actions" class="guest-actions"><a class="btn btn-soft btn-sm" href="/login.html">Sign in</a></div>
+      <div id="authed-actions" class="authed-actions" style="display:none">
+        <a class="btn btn-soft btn-sm hide-sm" href="/seller.html">Sell</a>
+        <button class="btn btn-ghost btn-sm" id="logout-btn" type="button">Logout</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap page">
+  <div class="section-head">
+    <div>
+      <h1 class="dash-title">Your cart</h1>
+      <p id="cart-sub">Loading your saved phones…</p>
+    </div>
+    <a class="btn btn-ghost btn-sm" href="/products.html">
+      <svg class="ic ic-sm" viewBox="0 0 24 24"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+      Keep browsing
+    </a>
+  </div>
+
+  <div id="cart-alert" class="alert info" role="status"></div>
+
+  <div class="cart-layout">
+    <div class="cart-list" id="cart-items"></div>
+
+    <aside class="card summary-card summary" id="summary" hidden>
+      <h2 class="card-title">Order summary</h2>
+      <div class="summary-row mt-12"><span>Items</span><span id="summary-count">0</span></div>
+      <div class="summary-row"><span>Subtotal</span><span id="summary-subtotal">₹0</span></div>
+      <div class="summary-row"><span>Delivery</span><span class="free">Free</span></div>
+      <div class="summary-total"><span>Total</span><span id="summary-total">₹0</span></div>
+      <button class="btn btn-primary btn-lg btn-block" id="checkout-btn" type="button">
+        <svg class="ic" viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.4 8.6 8.6 0 0 1-3.9-.9L3 21l1.9-5.4a8.4 8.4 0 1 1 16.1-4.1Z"/></svg>
+        Message the seller
+      </button>
+      <div class="cart-note">
+        <svg class="ic ic-sm" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg>
+        <span>Payment and handover are arranged directly with the seller in chat. Never pay in advance.</span>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div><div class="brand"><span class="brand-mark">S</span><span class="brand-name">SecondHand<span>Market</span></span></div><div class="footer-copy mt-8">© 2026 SecondHand Market</div></div>
+    <div class="footer-links"><a href="/">Home</a><a href="/products.html">Browse</a><a href="/chat.html">Messages</a><a href="/profile.html">Profile</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a></div>
+  </div>
+</footer>
+
+<nav class="bottom-nav" aria-label="Main navigation">
+  <a href="/" data-nav="home"><svg class="ic" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a2 2 0 0 1-2 2h-4v-7H9v7H5a2 2 0 0 1-2-2Z"/></svg><span>Home</span></a>
+  <a href="/products.html" data-nav="browse"><svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Browse</span></a>
+  <a href="/seller.html" data-nav="sell" class="nav-fab"><span class="fab-circle"><svg class="ic" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span><span>Sell</span></a>
+  <a href="/chat.html" data-nav="chat"><svg class="ic" viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.4 8.6 8.6 0 0 1-3.9-.9L3 21l1.9-5.4a8.4 8.4 0 1 1 16.1-4.1Z"/></svg><span>Chat</span></a>
+  <a href="/profile.html" data-nav="profile"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span>Profile</span></a>
+</nav>
+
+<script src="/js/app.js"></script>
+<script>
+let items = [];
+
+function thumb(src, title) {
+  return src
+    ? `<img src="${escAttr(src)}" alt="${escAttr(title)}" loading="lazy">`
+    : '<div class="ph">📱</div>';
+}
+
+function renderEmpty() {
+  document.getElementById('cart-items').innerHTML = `
+    <div class="empty">
+      <div class="em-ic"><svg class="ic ic-lg" viewBox="0 0 24 24"><path d="M6 8h12l-1 12H7L6 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></div>
+      <h3>Your cart is empty</h3>
+      <p>Phones you add will show up here, ready to compare.</p>
+      <div class="empty-actions"><a class="btn btn-primary btn-sm" href="/products.html">Browse phones</a></div>
+    </div>`;
+  document.getElementById('summary').hidden = true;
+  document.getElementById('cart-sub').textContent = 'Nothing saved yet';
+}
+
+async function loadCart() {
+  const list = document.getElementById('cart-items');
+  list.innerHTML = '<div class="card"><div class="card-pad"><div class="skel" style="height:74px"></div></div></div><div class="card mt-8"><div class="card-pad"><div class="skel" style="height:74px"></div></div></div>';
+
+  if (!currentUser()) {
+    list.innerHTML = `
+      <div class="empty">
+        <div class="em-ic"><svg class="ic ic-lg" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div>
+        <h3>Sign in to see your cart</h3>
+        <p>Your cart is saved to your account so it is there on any device.</p>
+        <div class="empty-actions"><a class="btn btn-primary btn-sm" href="/login.html?next=/cart.html">Sign in</a><a class="btn btn-ghost btn-sm" href="/products.html">Browse phones</a></div>
+      </div>`;
+    document.getElementById('summary').hidden = true;
+    document.getElementById('cart-sub').textContent = 'Sign in required';
+    return;
+  }
+
+  try {
+    const d = await api('/products/cart/mine');
+    items = d.cart || [];
+    if (!items.length) { renderEmpty(); return; }
+
+    list.innerHTML = items.map((i) => `
+      <div class="cart-item">
+        <a class="thumb" href="/product.html?id=${escAttr(i.id)}">${thumb(i.images && i.images[0], i.title)}</a>
+        <div style="min-width:0">
+          <h4><a href="/product.html?id=${escAttr(i.id)}">${escapeHtml(i.title)}</a></h4>
+          <div class="meta">${escapeHtml(i.brand || 'Phone')}${i.condition ? ' • ' + escapeHtml(i.condition) : ''}</div>
+          <div class="qty" data-qty="${escAttr(i.id)}">
+            <button type="button" data-minus aria-label="Decrease quantity">−</button>
+            <span>${i.quantity}</span>
+            <button type="button" data-plus aria-label="Increase quantity">+</button>
+          </div>
+        </div>
+        <div style="text-align:right">
+          <div class="price">${formatMoney(Number(i.price) * i.quantity)}</div>
+          <div class="meta">${formatMoney(i.price)} each</div>
+          <div class="row gap-8" style="justify-content:flex-end;margin-top:6px">
+            ${i.seller_id && i.seller_id !== currentUser().id ? `<button class="icon-btn" type="button" data-chat="${escAttr(i.id)}" data-seller="${escAttr(i.seller_id)}" aria-label="Message seller" style="width:32px;height:32px"><svg class="ic ic-sm" viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.4 8.6 8.6 0 0 1-3.9-.9L3 21l1.9-5.4a8.4 8.4 0 1 1 16.1-4.1Z"/></svg></button>` : ''}
+            <button class="remove" type="button" data-remove>Remove</button>
+          </div>
+        </div>
+      </div>`).join('');
+
+    const subtotal = items.reduce((a, b) => a + Number(b.price) * b.quantity, 0);
+    const count = items.reduce((a, b) => a + b.quantity, 0);
+    document.getElementById('summary').hidden = false;
+    document.getElementById('summary-count').textContent = count;
+    document.getElementById('summary-subtotal').textContent = formatMoney(subtotal);
+    document.getElementById('summary-total').textContent = formatMoney(subtotal);
+    document.getElementById('cart-sub').textContent = count + (count === 1 ? ' phone saved' : ' phones saved');
+    document.getElementById('checkout-btn').disabled = false;
+
+    const sellers = [...new Set(items.map((i) => i.seller_id).filter(Boolean))];
+    const note = document.getElementById('cart-alert');
+    if (sellers.length > 1) {
+      note.textContent = 'Your cart has phones from ' + sellers.length + ' different sellers. Use the chat icon on each phone to message them.';
+      note.className = 'alert info show';
+    } else {
+      note.className = 'alert';
+    }
+  } catch (e) {
+    list.innerHTML = `<div class="empty"><div class="em-ic">⚠️</div><h3>Could not load your cart</h3><p>${escapeHtml(e.message)}</p><button class="btn btn-primary btn-sm" type="button" onclick="loadCart()">Try again</button></div>`;
+  }
+}
+
+document.getElementById('cart-items').addEventListener('click', async (e) => {
+  const row = e.target.closest('.cart-item');
+  if (!row) return;
+  const id = row.querySelector('[data-qty]')?.dataset.qty;
+  if (!id) return;
+
+  if (e.target.closest('[data-remove]')) {
+    try {
+      await api('/products/cart/' + id, { method: 'DELETE' });
+      cart = cart.filter((x) => x.id !== id);
+      localStorage.setItem(cartKey, JSON.stringify(cart));
+      updateCartBadge();
+      showToast('Removed from cart');
+      loadCart();
+    } catch (err) { showToast(err.message, true); }
+    return;
+  }
+
+  const delta = e.target.closest('[data-plus]') ? 1 : e.target.closest('[data-minus]') ? -1 : 0;
+  if (!delta) return;
+  const item = items.find((x) => x.id === id);
+  if (!item) return;
+  if (item.quantity + delta < 1) {
+    e.target.closest('[data-minus]').disabled = true;
+    return;
+  }
+  try {
+    await api('/products/cart', { method: 'POST', body: JSON.stringify({ productId: id, quantity: delta }) });
+    item.quantity += delta;
+    const local = cart.find((x) => x.id === id);
+    if (local) local.qty = item.quantity;
+    localStorage.setItem(cartKey, JSON.stringify(cart));
+    updateCartBadge();
+    loadCart();
+  } catch (err) { showToast(err.message, true); }
+});
+
+document.getElementById('checkout-btn').addEventListener('click', async () => {
+  if (!items.length) return;
+  const sellers = [...new Set(items.map((i) => i.seller_id).filter(Boolean))];
+  if (!sellers.length) { showToast('Seller details are missing for these items.', true); return; }
+  if (sellers.length > 1) {
+    const note = document.getElementById('cart-alert');
+    note.textContent = 'Pick a seller first: tap the chat icon on any phone above to message that seller.';
+    note.className = 'alert info show';
+    return;
+  }
+  const sellerId = sellers[0];
+  if (sellerId === currentUser().id) { showToast('This is your own listing.', true); return; }
+  const item = items.find((i) => i.seller_id === sellerId);
+  try {
+    const d = await api('/chat/room', { method: 'POST', body: JSON.stringify({ sellerId, productId: item.id }) });
+    localStorage.setItem('shm_room', JSON.stringify({ roomId: d.roomId, seller: { id: sellerId, name: (d.seller && d.seller.name) || 'Seller' } }));
+    location.href = '/chat.html';
+  } catch (err) { showToast(err.message, true); }
+});
+
+(async () => {
+  await window.authReady;
+  loadCart();
+})();
+</script>
+</body>
+</html>
