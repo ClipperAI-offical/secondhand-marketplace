@@ -3,7 +3,7 @@
    Shared auth, API, product rendering, cart, chat entry, UI helpers.
    ========================================================================== */
 
-const API = 'https://referenced-awesome-figured-nation.trycloudflare.com' + '/api';
+const API = 'https://jon-functional-representing-couples.trycloudflare.com' + '/api';
 const cartKey = 'shm_cart';
 
 let cart = [];

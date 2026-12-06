@@ -92,7 +92,7 @@
 </nav>
 
 <script src="js/app.js"></script>
-<script src="https://referenced-awesome-figured-nation.trycloudflare.com/socket.io/socket.io.js"></script>
+<script src="https://jon-functional-representing-couples.trycloudflare.com/socket.io/socket.io.js"></script>
 <script>
 let socket = null;
 let currentRoom = null;
@@ -204,7 +204,7 @@ function appendMessage(m, isNew) {
 function scrollBottom() { messagesEl.scrollTop = messagesEl.scrollHeight; }
 
 function initSocket() {
-  socket = io('https://referenced-awesome-figured-nation.trycloudflare.com');
+  socket = io('https://jon-functional-representing-couples.trycloudflare.com');
   socket.on('connect', () => {
     if (currentRoom) {
       socket.emit('joinRoom', { roomId: currentRoom });
